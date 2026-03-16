@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0.12 0.015 270;
+    --foreground: 0.96 0.01 90;
+    --card: 0.16 0.02 270;
+    --card-foreground: 0.96 0.01 90;
+    --popover: 0.16 0.02 270;
+    --popover-foreground: 0.96 0.01 90;
+    --primary: 0.65 0.28 29;
+    --primary-foreground: 0.98 0.01 90;
+    --secondary: 0.22 0.03 270;
+    --secondary-foreground: 0.96 0.01 90;
+    --muted: 0.22 0.03 270;
+    --muted-foreground: 0.6 0.04 270;
+    --accent: 0.85 0.22 145;
+    --accent-foreground: 0.1 0.02 270;
+    --destructive: 0.62 0.28 29;
+    --destructive-foreground: 0.98 0.01 90;
+    --border: 0.28 0.04 270;
+    --input: 0.22 0.03 270;
+    --ring: 0.65 0.28 29;
+    --radius: 0.75rem;
+
+    /* Game-specific colors */
+    --color-red: 0.62 0.26 25;
+    --color-green: 0.72 0.24 145;
+    --color-violet: 0.56 0.26 295;
+    --color-gold: 0.82 0.18 75;
+    --color-red-glow: rgba(255, 50, 30, 0.35);
+    --color-green-glow: rgba(30, 220, 100, 0.35);
+    --color-violet-glow: rgba(160, 50, 255, 0.35);
+
+    --chart-1: 0.62 0.26 25;
+    --chart-2: 0.72 0.24 145;
+    --chart-3: 0.56 0.26 295;
+    --chart-4: 0.82 0.18 75;
+    --chart-5: 0.7 0.15 220;
+
+    --sidebar: 0.14 0.018 270;
+    --sidebar-foreground: 0.96 0.01 90;
+    --sidebar-primary: 0.65 0.28 29;
+    --sidebar-primary-foreground: 0.98 0.01 90;
+    --sidebar-accent: 0.22 0.03 270;
+    --sidebar-accent-foreground: 0.96 0.01 90;
+    --sidebar-border: 0.28 0.04 270;
+    --sidebar-ring: 0.65 0.28 29;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Custom game styles */
+.game-red {
+  background: oklch(var(--color-red));
+  box-shadow: 0 0 20px var(--color-red-glow);
+}
+.game-green {
+  background: oklch(var(--color-green));
+  box-shadow: 0 0 20px var(--color-green-glow);
+}
+.game-violet {
+  background: oklch(var(--color-violet));
+  box-shadow: 0 0 20px var(--color-violet-glow);
+}
+.game-red-violet {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--color-red)),
+    oklch(var(--color-violet))
+  );
+}
+.game-green-violet {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--color-green)),
+    oklch(var(--color-violet))
+  );
+}
+
+.glow-text-red {
+  text-shadow: 0 0 20px var(--color-red-glow);
+}
+.glow-text-green {
+  text-shadow: 0 0 20px var(--color-green-glow);
+}
+.glow-text-violet {
+  text-shadow: 0 0 20px var(--color-violet-glow);
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes timer-flash {
+  0%,
+  100% {
+    color: oklch(0.96 0.01 90);
+  }
+  50% {
+    color: oklch(0.62 0.26 25);
+  }
+}
+
+.timer-warning {
+  animation: timer-flash 0.8s ease-in-out infinite;
+}
+
+.bg-game-gradient {
+  background: radial-gradient(
+    ellipse at top,
+    oklch(0.18 0.04 290) 0%,
+    oklch(0.12 0.015 270) 60%
+  );
+}
+
+.card-game {
+  background: oklch(var(--card));
+  border: 1px solid oklch(var(--border));
+  border-radius: var(--radius);
+}
+
+.result-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: white;
+  flex-shrink: 0;
+}
